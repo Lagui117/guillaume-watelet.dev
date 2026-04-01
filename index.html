@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guillaume Watelet — Développeur & Consultant Informatique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #ffffff;
+      --off-white: #f9f8f6;
+      --light: #f2f0ec;
+      --mid: #e5e2db;
+      --muted: #b0a99e;
+      --text: #1a1814;
+      --accent: #2c2c2c;
+      --gold: #b8975a;
+      --gold-light: #d4b07a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.4rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--mid);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 3rem;
+      background: var(--off-white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: 'GW';
+      position: absolute;
+      right: -2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(14rem, 22vw, 26rem);
+      font-weight: 300;
+      color: var(--mid);
+      letter-spacing: -0.05em;
+      pointer-events: none;
+      line-height: 1;
+      opacity: 0.7;
+    }
+
+    .hero-inner {
+      max-width: 680px;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--gold-light);
+      padding-bottom: 0.3rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: #5a564f;
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--white);
+      border: 1.5px solid var(--text);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--mid);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text);
+      background: var(--text);
+      color: var(--white);
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      padding: 6rem 3rem;
+    }
+
+    .section-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 2.5rem;
+      color: var(--text);
+    }
+
+    /* ─── À PROPOS ─── */
+    #about { background: var(--white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      font-size: 1rem;
+      font-weight: 300;
+      color: #4a4640;
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .meta-card {
+      padding: 1.5rem;
+      background: var(--off-white);
+      border-left: 2px solid var(--gold);
+    }
+
+    .meta-card .label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .meta-card .value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* ─── COMPÉTENCES ─── */
+    #skills { background: var(--off-white); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--white);
+      border: 1px solid var(--mid);
+      padding: 2rem 1.8rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+
+    .skill-card:hover::after { width: 100%; }
+    .skill-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.07); }
+
+    .skill-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-card p {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ─── EXPÉRIENCES ─── */
+    #experience { background: var(--white); }
+
+    .timeline {
+      position: relative;
+      padding-left: 2.5rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0.6rem; bottom: 0;
+      width: 1px;
+      background: var(--mid);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.5rem;
+      top: 0.5rem;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      transform: translateX(-4px);
+    }
+
+    .timeline-date {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-item h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-company {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+      font-weight: 300;
+    }
+
+    .timeline-item p {
+      font-size: 0.92rem;
+      color: #5a564f;
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      background: var(--text);
+      color: var(--white);
+    }
+
+    #contact .section-label { color: var(--gold-light); }
+
+    #contact h2 {
+      color: var(--white);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-intro {
+      font-size: 1rem;
+      font-weight: 300;
+      color: #c8c3ba;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: var(--white);
+      padding: 1rem 1.2rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: all 0.25s;
+    }
+
+    .contact-link:hover {
+      border-color: var(--gold);
+      background: rgba(184,151,90,0.08);
+    }
+
+    .contact-link .link-icon {
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.06);
+      border-radius: 2px;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-link .link-text {
+      flex: 1;
+    }
+
+    .contact-link .link-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .contact-link .link-value {
+      font-size: 0.9rem;
+      font-weight: 300;
+    }
+
+    .contact-right {
+      padding: 2.5rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .contact-right h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      margin-bottom: 1rem;
+      color: var(--white);
+    }
+
+    .contact-right p {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: #c8c3ba;
+      line-height: 1.8;
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7ec87e;
+    }
+
+    .availability::before {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #7ec87e;
+      animation: pulse 2s infinite;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #0f0e0c;
+      color: var(--muted);
+      text-align: center;
+      padding: 1.8rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      section { padding: 4rem 1.5rem; }
+      .hero { padding: 0 1.5rem; }
+      .hero::before { font-size: 10rem; right: -1rem; opacity: 0.4; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Guillaume Watelet</a>
+    <ul class="nav-links">
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#skills">Compétences</a></li>
+      <li><a href="#experience">Parcours</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <span class="hero-tag">Développeur Junior · Consultant Informatique</span>
+      <h1>Guillaume<br><em>Watelet</em></h1>
+      <p class="hero-desc">
+        Passionné par le développement logiciel et les nouvelles technologies, je mets mes compétences au service de vos projets — de la conception à la mise en production.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Me contacter</a>
+        <a href="https://github.com/Lagui117" target="_blank" class="btn btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section id="about">
+    <div class="section-inner">
+      <p class="section-label fade-in">À propos</p>
+      <h2 class="fade-in">Qui suis-je ?</h2>
+      <div class="divider fade-in"></div>
+      <div class="about-grid">
+        <div class="about-text fade-in">
+          <p>
+            Développeur junior diplômé d'un titre professionnel Bac+3 en développement logiciel (RNCP niveau 6), je me spécialise dans la conception d'applications web modernes et performantes.
+          </p>
+          <p>
+            Curieux, rigoureux et orienté solutions, j'interviens également en tant que consultant informatique pour accompagner les professionnels et entreprises dans la réalisation de leurs projets numériques, de l'analyse des besoins jusqu'au déploiement final.
+          </p>
+          <p>
+            Basé en Haute-Savoie, je suis disponible pour des missions en présentiel ou à distance.
+          </p>
+        </div>
+        <div class="about-meta fade-in">
+          <div class="meta-card">
+            <div class="label">Formation</div>
+            <div class="value">Bac+3 — Développement Logiciel</div>
+          </div>
+          <div class="meta-card">
+            <div class="label">Statut</div>
+            <div class="value">Développeur Junior & Consultant IT</div>
+          </div>
+          <div class="meta-card">
+            <div class="label">Localisation</div>
+            <div class="value">Haute-Savoie, France</div>
+          </div>
+          <div class="meta-card">
+            <div class="label">Disponibilité</div>
+            <div class="value" style="color: #4a9e4a;">Disponible pour missions</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPÉTENCES -->
+  <section id="skills">
+    <div class="section-inner">
+      <p class="section-label fade-in">Compétences</p>
+      <h2 class="fade-in">Expertise technique</h2>
+      <div class="divider fade-in"></div>
+      <div class="skills-grid">
+        <div class="skill-card fade-in">
+          <div class="skill-icon">🐍</div>
+          <h3>Python</h3>
+          <p>Développement back-end, scripts d'automatisation, traitement de données et logique applicative.</p>
+        </div>
+        <div class="skill-card fade-in">
+          <div class="skill-icon">🌐</div>
+          <h3>Développement Web</h3>
+          <p>Conception d'interfaces et d'applications web modernes, du front-end au back-end.</p>
+        </div>
+        <div class="skill-card fade-in">
+          <div class="skill-icon">🗄️</div>
+          <h3>Bases de données</h3>
+          <p>Modélisation, requêtage et gestion de bases de données relationnelles et NoSQL.</p>
+        </div>
+        <div class="skill-card fade-in">
+          <div class="skill-icon">🔧</div>
+          <h3>Consultation IT</h3>
+          <p>Analyse des besoins, conseil technologique et accompagnement dans la transformation numérique.</p>
+        </div>
+        <div class="skill-card fade-in">
+          <div class="skill-icon">🐙</div>
+          <h3>Git & Versioning</h3>
+          <p>Gestion de version, collaboration en équipe et bonnes pratiques DevOps.</p>
+        </div>
+        <div class="skill-card fade-in">
+          <div class="skill-icon">⚡</div>
+          <h3>Résolution de problèmes</h3>
+          <p>Approche analytique et pragmatique pour identifier et résoudre efficacement les problèmes techniques.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARCOURS -->
+  <section id="experience">
+    <div class="section-inner">
+      <p class="section-label fade-in">Parcours</p>
+      <h2 class="fade-in">Formation & expériences</h2>
+      <div class="divider fade-in"></div>
+      <div class="timeline">
+        <div class="timeline-item fade-in">
+          <div class="timeline-date">2023 — 2025</div>
+          <h3>Développeur Web & Logiciel</h3>
+          <div class="timeline-company">Holberton School — Thonon-les-Bains</div>
+          <p>Formation intensive Bac+3 en développement logiciel et web. Apprentissage des fondamentaux de l'informatique (algorithmique, systèmes, réseaux), développement de projets concrets en équipe et en solo, et acquisition d'une solide méthodologie de travail.</p>
+        </div>
+        <div class="timeline-item fade-in">
+          <div class="timeline-date">2025</div>
+          <h3>Consultant Informatique — Indépendant</h3>
+          <div class="timeline-company">Freelance / Missions ponctuelles</div>
+          <p>Accompagnement de clients dans leurs projets numériques : analyse des besoins, conseil sur les solutions techniques adaptées, développement d'applications sur mesure et support informatique.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <p class="section-label fade-in">Contact</p>
+      <h2 class="fade-in">Travaillons ensemble</h2>
+      <div class="divider fade-in" style="background: var(--gold-light);"></div>
+      <div class="contact-grid">
+        <div class="fade-in">
+          <p class="contact-intro">
+            Vous avez un projet, une idée ou une question ? N'hésitez pas à me contacter — je réponds rapidement et suis toujours ouvert à de nouvelles collaborations.
+          </p>
+          <div class="contact-links">
+            <a href="mailto:guillaumewatelet06@gmail.com" class="contact-link">
+              <div class="link-icon">✉</div>
+              <div class="link-text">
+                <span class="link-label">Email</span>
+                <span class="link-value">guillaumewatelet06@gmail.com</span>
+              </div>
+            </a>
+            <a href="tel:+33644799200" class="contact-link">
+              <div class="link-icon">📞</div>
+              <div class="link-text">
+                <span class="link-label">Téléphone</span>
+                <span class="link-value">06 44 79 92 00</span>
+              </div>
+            </a>
+            <a href="https://www.linkedin.com/in/guillaume-watelet-827505336/" target="_blank" class="contact-link">
+              <div class="link-icon">in</div>
+              <div class="link-text">
+                <span class="link-label">LinkedIn</span>
+                <span class="link-value">guillaume-watelet</span>
+              </div>
+            </a>
+            <a href="https://github.com/Lagui117" target="_blank" class="contact-link">
+              <div class="link-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </div>
+              <div class="link-text">
+                <span class="link-label">GitHub</span>
+                <span class="link-value">Lagui117</span>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="contact-right fade-in">
+          <h3>Ouvert aux opportunités</h3>
+          <p>
+            Que ce soit pour une mission de développement, un projet de conseil informatique, ou simplement pour échanger, je suis disponible et réactif.
+          </p>
+          <p style="margin-top: 1rem;">
+            Mission freelance, CDI, alternance ou collaboration ponctuelle — toutes les discussions sont les bienvenues.
+          </p>
+          <div class="availability">Disponible actuellement</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025 Guillaume Watelet — Tous droits réservés
+  </footer>
+
+  <script>
+    // Scroll animation
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
