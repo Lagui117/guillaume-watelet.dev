@@ -1,0 +1,141 @@
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-300-normal.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-300-italic.woff2) format('woff2');font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:'DM Sans';src:url(fonts/dm-sans.woff2) format('woff2');font-weight:100 1000;font-display:swap}
+/* Identité de l'ancien site : blanc cassé, noir chaud, doré */
+:root{--blanc:#fff;--casse:#f9f8f6;--trait:#e5e2db;--noir:#1a1814;--gris:#5a564f;--or:#b8975a;--or-clair:#d4b07a;--or-texte:#8f6f38;--sable:#c8c3ba}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:300 1.05rem/1.75 'DM Sans',sans-serif;color:var(--noir);background:var(--casse);overflow-x:clip}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(3.3rem,7.2vw,6.8rem)}
+h2{font-size:clamp(2.5rem,5vw,4.4rem)}
+h3{font-weight:600;font-size:1.65rem;line-height:1.15}
+em{font-style:italic;color:var(--or)}
+a{color:inherit;text-underline-offset:.3em;text-decoration-color:var(--or)}
+:focus-visible{outline:2px solid var(--or);outline-offset:4px}
+.large{width:min(1180px,100% - 3rem);margin-inline:auto}
+.chapo{color:var(--gris);max-width:33em}
+.saut{position:absolute;left:-999px}.saut:focus{left:1rem;top:1rem;z-index:30;background:#fff;padding:.8rem 1.2rem}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:0;transition:opacity .8s;pointer-events:none}
+#scene.pret{opacity:1}
+main section,footer{position:relative;z-index:1}
+
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:0 3rem;min-height:72px;background:rgb(255 255 255/.94);border-bottom:1px solid var(--trait)}
+.logo{font:600 1.35rem 'Cormorant Garamond',serif;letter-spacing:.04em;text-decoration:none;padding:.6rem 0;display:flex;align-items:center;gap:.75rem}
+.logo img{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--or);flex:none}
+nav ul{display:flex;align-items:center;gap:2.1rem;list-style:none}
+nav li a{font-size:.95rem;font-weight:400;text-decoration:none;padding:.7rem 0;display:block}
+nav li a:hover{color:var(--or-texte)}
+nav .nav-cta{background:var(--noir);color:#fff;padding:.6rem 1.2rem;font-weight:500}
+nav .nav-cta:hover{background:var(--or);color:var(--noir)}
+.menu-btn{display:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.7rem 1.7rem;font:500 1rem 'DM Sans',sans-serif;text-decoration:none;border:1.5px solid;border-radius:2px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.noir{background:var(--noir);border-color:var(--noir);color:#fff}.noir:hover{background:var(--or);border-color:var(--or);color:var(--noir)}
+.or{background:var(--or-clair);border-color:var(--or-clair);color:var(--noir)}.or:hover{background:#fff;border-color:#fff}
+.clair{border-color:#c9c3b7;color:var(--noir);background:rgb(255 255 255/.6)}.clair:hover{border-color:var(--noir)}
+.clair-sombre{background:none;border-color:#6d665b;color:#fff}.clair-sombre:hover{border-color:var(--or-clair);color:var(--or-clair)}
+.boutons{display:flex;flex-wrap:wrap;gap:.9rem}
+
+/* Histoire en 3D */
+.histoire{height:580vh}
+.cadre-fixe{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.ancre{position:absolute;bottom:100vh;height:1px;width:1px}
+.panneau{position:absolute;left:max(3rem,(100vw - 1240px)/2);top:50%;width:min(33rem,44vw);transform:translateY(calc(-50% + var(--dy,0px)));opacity:var(--o,0);visibility:hidden}
+.hero{--o:1;visibility:visible;width:min(44rem,52vw);padding-top:3rem}
+.hero .chapo{margin:1.6rem 0 2.2rem;max-width:29em}
+.frappe{min-height:1.8em;margin-bottom:1.1rem;color:var(--or-texte);font-weight:500;font-size:1.02rem}
+.frappe i{display:inline-block;width:2px;height:1em;margin-left:3px;background:var(--or);vertical-align:-.12em;animation:clin 1s step-end infinite}
+@keyframes clin{50%{opacity:0}}
+.legende,.essai{color:#fff}.legende p,.essai p{color:var(--sable)}
+.legende h2{font-size:clamp(3rem,6vw,5.6rem);margin-bottom:1.1rem}.legende p{font-size:1.2rem;max-width:23em}
+.essai{top:54%;left:auto;right:max(3rem,(100vw - 1240px)/2);width:min(24rem,34vw)}
+.essai h2{font-size:clamp(2.4rem,4vw,3.6rem);margin-bottom:.8rem}
+.essai small{display:block;margin-top:1rem;font-size:.9rem;color:#a59e92}
+label{display:block;font-weight:500;font-size:.98rem;margin:1.2rem 0 .4rem}
+input,select,textarea{width:100%;min-height:52px;padding:.7rem 1rem;font:400 1.05rem/1.5 'DM Sans',sans-serif;color:#fff;background:#26231d;border:1px solid #6d665b;border-radius:2px}
+textarea{resize:vertical;display:block}
+::placeholder{color:#a59e92;opacity:1}
+.choix{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 1.4rem}
+.choix button{min-height:44px;padding:.4rem 1rem;font:400 .98rem 'DM Sans',sans-serif;color:#fff;background:none;border:1px solid #6d665b;border-radius:2px;cursor:pointer}
+.choix button[aria-pressed=true]{background:#fff;color:var(--noir);border-color:#fff}
+.repli{display:none}
+
+/* Sections */
+.offres,.methode{background:var(--casse);padding-block:clamp(5rem,10vw,8.5rem)}
+.offres .chapo{margin-top:1rem;font-size:1.15rem}
+.cartes{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem;perspective:1400px}
+.cartes a{display:flex;flex-direction:column;background:#fff;border:1px solid var(--trait);padding:2.4rem 2.2rem;text-decoration:none;transition:transform .35s,box-shadow .35s,border-color .35s;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.cartes a:hover{border-color:var(--or);box-shadow:0 26px 50px -28px rgb(80 60 20/.55)}
+.cartes h3{font-size:2rem}.cartes p{color:var(--gris);margin:.7rem 0 1.5rem}
+.cartes span{margin-top:auto;align-self:flex-start;font-weight:500;border-bottom:1.5px solid var(--or);padding-bottom:.2rem}
+.realisation{background:#06080c;color:#fff;min-height:100vh;display:grid;align-items:center;overflow:hidden;padding-block:5rem}
+.film{position:absolute;right:0;top:50%;translate:0 -50%;width:min(64vw,112vh);aspect-ratio:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 32%);mask-image:linear-gradient(90deg,transparent,#000 32%)}
+.film video{width:100%;height:100%;object-fit:cover;display:block}
+.realisation .texte{position:relative;width:min(27rem,42vw)}
+.realisation p{color:var(--sable);margin-top:1.2rem}.realisation .etat{color:var(--or-clair);font-weight:400;margin-bottom:1.6rem}
+.methode ol{list-style:none;counter-reset:e;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3.2rem}
+.methode li{counter-increment:e}
+.methode li::before{content:counter(e);display:block;font:300 5.5rem/.9 'Cormorant Garamond',serif;color:var(--or);margin-bottom:.8rem}
+.methode p{color:var(--gris);margin-top:.4rem}
+.chiffres{background:var(--noir);color:var(--sable);padding-block:3.4rem}
+.chiffres .large{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;text-align:center}
+.chiffres b{display:block;font:300 clamp(3.4rem,7vw,5.4rem)/1 'Cormorant Garamond',serif;color:var(--or-clair);font-variant-numeric:lining-nums}
+.apropos{background:#fff;padding-block:clamp(5rem,10vw,8.5rem)}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:3rem 5.5rem;align-items:start}
+.apropos h2{font-size:clamp(2.2rem,4vw,3.3rem);margin-bottom:1.4rem}
+.apropos p{color:var(--gris)}.apropos p+p{margin-top:1.1rem}
+.apropos .fort{font-size:1.3rem;line-height:1.55;color:var(--noir)}
+details{border-top:1px solid var(--trait)}details:last-child{border-bottom:1px solid var(--trait)}
+summary{cursor:pointer;font-weight:500;font-size:1.1rem;padding:1.05rem 0;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font:300 1.8rem/1 'Cormorant Garamond',serif;color:var(--or-texte);transition:rotate .25s}
+details[open] summary::after{rotate:45deg}
+details p{padding-bottom:1.3rem}
+.contact{color:#fff;padding-block:clamp(5rem,9vw,8rem);min-height:100vh}
+.contact .demande{width:min(34rem,52vw)}
+.contact h2{font-size:clamp(3.2rem,6.4vw,5.8rem)}
+.contact .demande>p{color:var(--sable);margin-top:1rem}
+.contact .boutons{margin-top:1.4rem}
+#etat{min-height:1.8em;margin-top:.7rem;color:var(--or-clair)}
+.direct{list-style:none;display:flex;flex-wrap:wrap;gap:.2rem 1.8rem;margin-top:.8rem}
+.direct a{display:inline-block;padding:.6rem 0}
+footer{background:#0f0e0c;color:#b0a99e;text-align:center;padding:1.4rem;font-size:.95rem}footer a{margin-left:1.5rem;display:inline-block;padding:.5rem 0}
+.doc{max-width:760px;margin:0 auto;padding:8rem 1.5rem 5rem}.doc h1{font-size:clamp(2.4rem,6vw,3.6rem);margin-bottom:1rem}.doc h2{font-size:1.7rem;margin:2rem 0 .5rem}.doc mark{background:#f3e3c4;padding:0 .3em}
+
+@media(max-width:1000px){nav{padding:0 1.5rem}nav ul{gap:1.3rem}.methode ol{grid-template-columns:1fr 1fr}.deux{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){
+  .js .menu-btn{display:flex;flex-direction:column;justify-content:center;gap:7px;width:44px;height:44px;padding:0 9px;background:none;border:0;cursor:pointer}
+  .menu-btn span{height:1.5px;background:var(--noir);transition:transform .25s}
+  .menu-btn[aria-expanded=true] span:first-child{transform:translateY(4.25px) rotate(45deg)}
+  .menu-btn[aria-expanded=true] span:last-child{transform:translateY(-4.25px) rotate(-45deg)}
+  nav{flex-wrap:wrap;min-height:64px;background:#fff}.js nav ul{display:none}nav ul{width:100%;flex-direction:column;align-items:stretch;gap:0;padding-bottom:1rem}.js nav ul.ouvert{display:flex}
+  nav li a{border-top:1px solid var(--trait);padding:.8rem 0}nav .nav-cta{text-align:center;margin-top:.4rem;padding:.9rem}
+  .large{width:calc(100% - 2.5rem)}
+  /* Sur téléphone : la 3D en haut, le texte en bas */
+  .panneau,.essai{left:1.25rem;right:1.25rem;width:auto;top:auto;bottom:max(1.4rem,env(safe-area-inset-bottom));transform:translateY(var(--dy,0px))}
+  .hero{padding:0}.hero .chapo{margin:1rem 0 1.3rem}.frappe{margin-bottom:.5rem}
+  h1{font-size:clamp(3rem,14vw,4.2rem)}
+  .legende{bottom:9vh}.legende p{font-size:1.1rem}
+  .essai h2{font-size:2.2rem;margin-bottom:.3rem}.essai label{margin-top:.6rem}.essai .choix{margin:.7rem 0 .9rem}.essai .choix button{padding:.4rem .8rem}.essai small{margin-top:.6rem}
+  .boutons .btn,.essai .btn{flex:1 1 100%;width:100%}
+  .cartes{grid-template-columns:minmax(0,1fr)}.cartes a{padding:1.9rem 1.5rem}
+  .realisation{display:block;padding-block:0 4rem}
+  .film{position:relative;top:0;translate:none;width:100%;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+  .realisation .texte,.contact .demande{width:auto}
+  .contact{padding-top:46vh}
+}
+@media(max-width:800px) and (max-height:740px){.hero #vers-essai,.essai>p,.essai small{display:none}.hero .chapo{font-size:1rem;line-height:1.55}}
+@media(max-width:520px){.methode ol{grid-template-columns:minmax(0,1fr);gap:1.6rem}.methode li{display:grid;grid-template-columns:4.2rem 1fr}.methode li::before{grid-row:span 2;font-size:4.6rem}.chiffres .large{gap:.8rem;font-size:.92rem;line-height:1.4}.chiffres b{margin-bottom:.4rem}footer a{display:block;margin:0}}
+
+/* Sans 3D (appareil ancien, animations réduites, JavaScript coupé) */
+html:not(.avec3d) .histoire{height:auto}
+html:not(.avec3d) .cadre-fixe{position:static;height:auto;padding:9rem 0 4rem;background:var(--casse)}
+html:not(.avec3d) .panneau{position:static;transform:none;opacity:1;visibility:visible;width:min(1180px,100% - 2.5rem);margin:0 auto 3rem;color:var(--noir)}
+html:not(.avec3d) .panneau p{color:var(--gris)}
+html:not(.avec3d) .essai{display:none}
+html:not(.avec3d) .repli{display:block;width:min(1180px,100% - 2.5rem);height:auto;margin:0 auto}
+html:not(.avec3d) .contact{background:var(--noir);padding-top:5rem}
+html:not(.avec3d) #vers-essai{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -1,22 +1,25 @@
 # guillaume-watelet.dev
 
-Mon site portfolio : une page unique qui présente mon profil de développeur et consultant informatique, mes compétences et mes projets.
+Mon site : https://lagui117.github.io/guillaume-watelet.dev/
+
+Une page en 3D qui présente mes services de création de sites internet.
 
 ## Contenu
 
-- Présentation et statistiques
-- Compétences
-- Projets
-- Effet de frappe animé dans l'en-tête
+- Monogramme « GW » en or et ordinateur en 3D, animés au défilement
+- Essai en direct : le visiteur écrit son nom et le voit sur un exemple de site
+- Offres, réalisation, méthode, questions et contact
 
 ## Stack
 
-HTML · CSS · JavaScript (page statique, sans dépendance)
+HTML · CSS · JavaScript · [Three.js](https://threejs.org) (copie locale dans `lib/`, licence MIT)
+
+Aucun cookie, aucun service extérieur, aucune étape de compilation.
 
 ## Lancer en local
 
-Ouvrir simplement `index.html` dans un navigateur.
+```bash
+python3 -m http.server
+```
 
-## Contact
-
-GitHub : [@Lagui117](https://github.com/Lagui117)
+Puis ouvrir http://localhost:8000. Si la 3D n'est pas disponible, la page affiche une version sans animation.

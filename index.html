@@ -1,372 +1,151 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Guillaume Watelet — Développeur & Consultant Informatique</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%231a1814'/><text x='50' y='68' font-family='serif' font-size='52' font-weight='bold' fill='%23b8975a' text-anchor='middle'>GW</text></svg>">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --white: #ffffff; --off-white: #f9f8f6; --light: #f2f0ec;
-      --mid: #e5e2db; --muted: #b0a99e; --text: #1a1814;
-      --accent: #2c2c2c; --gold: #b8975a; --gold-light: #d4b07a;
-    }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--text); font-size: 16px; line-height: 1.7; overflow-x: hidden; }
-
-    /* NAV */
-    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1.4rem 3rem; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--mid); }
-    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; letter-spacing: 0.04em; color: var(--text); text-decoration: none; }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); text-decoration: none; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--gold); }
-
-    /* HERO */
-    .hero { min-height: 100vh; display: flex; align-items: center; padding: 0 3rem; background: var(--off-white); position: relative; overflow: hidden; }
-    .hero::before { content: 'GW'; position: absolute; right: -2rem; top: 50%; transform: translateY(-50%); font-family: 'Cormorant Garamond', serif; font-size: clamp(14rem, 22vw, 26rem); font-weight: 300; color: var(--mid); letter-spacing: -0.05em; pointer-events: none; line-height: 1; opacity: 0.7; }
-    .hero-inner { max-width: 680px; position: relative; z-index: 1; animation: fadeUp 0.9s ease both; }
-    .hero-typing-wrap { display: flex; align-items: center; margin-bottom: 1.5rem; min-height: 1.4rem; }
-    .hero-typing { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); border-bottom: 1px solid var(--gold-light); padding-bottom: 0.3rem; }
-    .cursor { display: inline-block; width: 2px; height: 0.85em; background: var(--gold); margin-left: 2px; animation: blink 1s step-end infinite; vertical-align: middle; }
-    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
-    h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.2rem, 6vw, 5.5rem); font-weight: 300; line-height: 1.08; letter-spacing: -0.01em; margin-bottom: 1.5rem; color: var(--text); }
-    h1 em { font-style: italic; color: var(--gold); }
-    .hero-desc { font-size: 1.05rem; font-weight: 300; color: #5a564f; max-width: 480px; margin-bottom: 2.5rem; line-height: 1.8; }
-    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 2rem; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: all 0.25s; cursor: pointer; border: none; }
-    .btn-primary { background: var(--text); color: var(--white); border: 1.5px solid var(--text); }
-    .btn-primary:hover { background: var(--gold); border-color: var(--gold); }
-    .btn-gold { background: var(--gold); color: var(--white); border: 1.5px solid var(--gold); }
-    .btn-gold:hover { background: #9a7a40; border-color: #9a7a40; }
-    .btn-outline { background: transparent; color: var(--text); border: 1.5px solid var(--mid); }
-    .btn-outline:hover { border-color: var(--text); background: var(--text); color: var(--white); }
-
-    /* STATS */
-    .stats-bar { background: var(--text); padding: 3rem; }
-    .stats-inner { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center; }
-    .stat-number { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: var(--gold); line-height: 1; display: block; }
-    .stat-label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: #8a8278; margin-top: 0.4rem; display: block; }
-
-    /* SECTIONS */
-    section { padding: 6rem 3rem; }
-    .section-inner { max-width: 960px; margin: 0 auto; }
-    .section-label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
-    h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.15; margin-bottom: 2.5rem; color: var(--text); }
-    .divider { width: 48px; height: 1px; background: var(--gold); margin-bottom: 2.5rem; }
-
-    /* À PROPOS */
-    #about { background: var(--white); }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
-    .about-text p { font-size: 1rem; font-weight: 300; color: #4a4640; line-height: 1.9; margin-bottom: 1.2rem; }
-    .about-meta { display: flex; flex-direction: column; gap: 1.5rem; }
-    .meta-card { padding: 1.5rem; background: var(--off-white); border-left: 2px solid var(--gold); }
-    .meta-card .label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
-    .meta-card .value { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: var(--text); }
-
-    /* COMPÉTENCES */
-    #skills { background: var(--off-white); }
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
-    .skill-card { background: var(--white); border: 1px solid var(--mid); padding: 2rem 1.8rem; transition: all 0.3s; position: relative; overflow: hidden; }
-    .skill-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--gold); transition: width 0.3s; }
-    .skill-card:hover::after { width: 100%; }
-    .skill-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.07); }
-    .skill-icon { font-size: 1.8rem; margin-bottom: 1rem; }
-    .skill-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; }
-    .skill-card p { font-size: 0.85rem; font-weight: 300; color: var(--muted); line-height: 1.6; }
-    .skills-progress { background: var(--white); border: 1px solid var(--mid); padding: 2.5rem; }
-    .skills-progress h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 300; margin-bottom: 2rem; color: var(--text); }
-    .progress-item { margin-bottom: 1.5rem; }
-    .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
-    .progress-name { font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em; color: var(--text); }
-    .progress-pct { font-size: 0.75rem; color: var(--gold); font-weight: 500; }
-    .progress-track { height: 3px; background: var(--mid); border-radius: 2px; overflow: hidden; }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: 2px; width: 0; transition: width 1.2s cubic-bezier(0.4,0,0.2,1); }
-
-    /* PROJETS */
-    #projects { background: var(--white); }
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-    .project-card { border: 1px solid var(--mid); padding: 2.5rem 2rem; transition: all 0.3s; background: var(--white); }
-    .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); border-color: var(--gold); }
-    .project-badge { display: inline-block; font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.25rem 0.7rem; border: 1px solid var(--mid); color: var(--muted); margin-bottom: 1.2rem; }
-    .project-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; margin-bottom: 0.8rem; color: var(--text); }
-    .project-card p { font-size: 0.88rem; font-weight: 300; color: #6a6560; line-height: 1.7; }
-    .project-soon { margin-top: 1.5rem; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 0.5rem; }
-    .project-soon::before { content: ''; width: 20px; height: 1px; background: var(--muted); }
-
-    /* PARCOURS */
-    #experience { background: var(--off-white); }
-    .timeline { position: relative; padding-left: 2.5rem; }
-    .timeline::before { content: ''; position: absolute; left: 0; top: 0.6rem; bottom: 0; width: 1px; background: var(--mid); }
-    .timeline-item { position: relative; margin-bottom: 3rem; }
-    .timeline-item::before { content: ''; position: absolute; left: -2.5rem; top: 0.5rem; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); transform: translateX(-4px); }
-    .timeline-date { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
-    .timeline-item h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; margin-bottom: 0.2rem; }
-    .timeline-company { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.8rem; font-weight: 300; }
-    .timeline-item p { font-size: 0.92rem; color: #5a564f; line-height: 1.75; font-weight: 300; }
-
-    /* CONTACT */
-    #contact { background: var(--text); color: var(--white); }
-    #contact .section-label { color: var(--gold-light); }
-    #contact h2 { color: var(--white); }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-    .contact-intro { font-size: 1rem; font-weight: 300; color: #c8c3ba; line-height: 1.8; margin-bottom: 2rem; }
-    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
-    .contact-link { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: var(--white); padding: 1rem 1.2rem; border: 1px solid rgba(255,255,255,0.1); transition: all 0.25s; }
-    .contact-link:hover { border-color: var(--gold); background: rgba(184,151,90,0.08); }
-    .contact-link .link-icon { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.06); border-radius: 2px; font-size: 1rem; flex-shrink: 0; }
-    .contact-link .link-text { flex: 1; }
-    .contact-link .link-label { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-light); display: block; margin-bottom: 0.15rem; }
-    .contact-link .link-value { font-size: 0.9rem; font-weight: 300; }
-    .contact-right { padding: 2.5rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
-    .contact-right h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; margin-bottom: 1rem; color: var(--white); }
-    .contact-right p { font-size: 0.9rem; font-weight: 300; color: #c8c3ba; line-height: 1.8; }
-    .availability { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.5rem; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: #7ec87e; }
-    .availability::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #7ec87e; animation: pulse 2s infinite; }
-
-    /* FOOTER */
-    footer { background: #0f0e0c; color: var(--muted); text-align: center; padding: 1.8rem; font-size: 0.78rem; letter-spacing: 0.08em; }
-
-    /* BACK TO TOP */
-    .back-to-top { position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px; background: var(--text); color: var(--white); border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; transform: translateY(10px); transition: all 0.3s; z-index: 99; text-decoration: none; font-size: 1.1rem; }
-    .back-to-top.show { opacity: 1; transform: translateY(0); }
-    .back-to-top:hover { background: var(--gold); }
-
-    /* ANIMATIONS */
-    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
-    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
-    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .fade-in.visible { opacity: 1; transform: translateY(0); }
-
-    /* RESPONSIVE */
-    @media (max-width: 768px) {
-      nav { padding: 1.2rem 1.5rem; }
-      .nav-links { gap: 1rem; }
-      section { padding: 4rem 1.5rem; }
-      .hero { padding: 0 1.5rem; }
-      .hero::before { font-size: 10rem; right: -1rem; opacity: 0.4; }
-      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-      .stats-inner { grid-template-columns: repeat(2, 1fr); }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Création de site internet en Haute-Savoie | Guillaume Watelet</title>
+<meta name="description" content="Guillaume Watelet crée des sites internet sur mesure, avec 3D et animation, en Haute-Savoie et à distance. Voyez votre site prendre forme, puis parlons-en.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%231a1814'/><text x='50' y='68' font-family='serif' font-size='52' font-weight='bold' fill='%23b8975a' text-anchor='middle'>GW</text></svg>">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<a class="saut" href="#offres">Passer l'animation</a>
+<canvas id="scene" aria-hidden="true"></canvas>
 
-  <nav>
-    <a href="#" class="nav-logo">Guillaume Watelet</a>
-    <ul class="nav-links">
-      <li><a href="#about">À propos</a></li>
-      <li><a href="#skills">Compétences</a></li>
-      <li><a href="#projects">Projets</a></li>
-      <li><a href="#experience">Parcours</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+<nav aria-label="Menu principal">
+  <a href="#accueil" class="logo"><img src="images/guillaume.jpg" alt="" width="46" height="46">Guillaume Watelet</a>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  <ul id="menu">
+    <li><a href="#offres">Offres</a></li>
+    <li><a href="#realisation">Réalisation</a></li>
+    <li><a href="#methode">Méthode</a></li>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#contact" class="nav-cta">Parler de mon projet</a></li>
+  </ul>
+</nav>
 
-  <section class="hero" id="home">
-    <div class="hero-inner">
-      <div class="hero-typing-wrap">
-        <span class="hero-typing" id="typing-text"></span><span class="cursor"></span>
-      </div>
-      <h1>Guillaume<br><em>Watelet</em></h1>
-      <p class="hero-desc">
-        Passionné par le développement logiciel et les nouvelles technologies, je mets mes compétences au service de vos projets — de la conception à la mise en production.
-      </p>
-      <div class="hero-cta">
-        <a href="#contact" class="btn btn-primary">Me contacter</a>
-        <a href="#" class="btn btn-gold" id="cv-btn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Télécharger CV
-        </a>
-        <a href="https://github.com/Lagui117" target="_blank" class="btn btn-outline">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-          GitHub
-        </a>
+<main>
+<!-- La scène 3D suit le défilement de cette section -->
+<section class="histoire" id="accueil">
+  <div class="cadre-fixe">
+    <div class="panneau hero" data-de="-1" data-a=".09">
+      <p class="frappe"><span id="frappe">Sites internet sur mesure</span><i></i></p>
+      <h1>Un site<br><em>qu'on n'oublie pas</em></h1>
+      <p class="chapo">Je crée des sites en 3D et en mouvement pour les artisans, les indépendants, les associations et tous ceux qui ont quelque chose à montrer.</p>
+      <div class="boutons">
+        <a class="btn noir" href="#contact">Parler de mon projet</a>
+        <a class="btn clair" href="#essai" id="vers-essai">Voir mon nom sur un site</a>
       </div>
     </div>
-  </section>
+    <div class="panneau legende" data-de=".22" data-a=".37"><h2>Vos mots</h2><p>On sait qui vous êtes et ce que vous faites en quelques secondes. Je vous aide à les trouver.</p></div>
+    <div class="panneau legende" data-de=".385" data-a=".50"><h2>Vos images</h2><p>Vos photos, votre lieu, votre savoir-faire. Et de la 3D quand un objet mérite d'être vu de près.</p></div>
+    <div class="panneau legende" data-de=".515" data-a=".635"><h2>Un seul geste à faire</h2><p>Appeler, réserver, demander un devis : votre visiteur sait tout de suite où appuyer.</p></div>
+    <div class="panneau essai" data-de=".70" data-a="2">
+      <h2>Et maintenant, le vôtre</h2>
+      <p>Écrivez votre nom ou celui de votre activité, puis regardez l'écran.</p>
+      <label for="nom-essai">Votre nom</label>
+      <input id="nom-essai" type="text" maxlength="26" autocomplete="off" placeholder="Atelier Dupont">
+      <div class="choix" role="group" aria-label="Votre activité" id="themes">
+        <button type="button" aria-pressed="true">Artisan</button><button type="button" aria-pressed="false">Restaurant</button><button type="button" aria-pressed="false">Association</button><button type="button" aria-pressed="false">Indépendant</button>
+      </div>
+      <a class="btn or" href="#contact">Je veux le mien</a>
+      <small>Un exemple pour vous projeter : le vrai sera dessiné pour vous.</small>
+    </div>
+    <img class="repli" src="images/apercu-3d.jpg" alt="Exemple de site affiché sur un ordinateur et un téléphone" width="1200" height="800" loading="lazy">
+  </div>
+  <span id="essai" class="ancre"></span>
+</section>
 
-  <div class="stats-bar">
-    <div class="stats-inner">
-      <div class="stat-item">
-        <span class="stat-number" data-target="2" data-suffix="+">0</span>
-        <span class="stat-label">Ans de formation</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-number" data-target="10" data-suffix="+">0</span>
-        <span class="stat-label">Projets réalisés</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-number" data-target="5" data-suffix="+">0</span>
-        <span class="stat-label">Technologies maîtrisées</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-number" data-target="100" data-suffix="%">0</span>
-        <span class="stat-label">Disponible</span>
-      </div>
+<section class="offres" id="offres">
+  <div class="large">
+    <h2>De quoi avez-vous besoin ?</h2>
+    <p class="chapo">Choisissez ce qui vous ressemble le plus. Je pars de là.</p>
+    <div class="cartes">
+      <a href="#contact" data-besoin="un site pour présenter mon activité"><h3>Être trouvé et compris</h3><p>Un site qui dit qui vous êtes, montre ce que vous faites et donne envie de vous appeler.</p><span>Créer mon site</span></a>
+      <a href="#contact" data-besoin="une page pour un événement, un livre ou un lancement"><h3>Marquer un moment</h3><p>Une page unique et spectaculaire pour un livre, une conférence, un événement ou un lancement.</p><span>Créer ma page</span></a>
+      <a href="#contact" data-besoin="remettre mon site actuel à neuf"><h3>Donner un coup de neuf</h3><p>Votre site a vieilli ou s'affiche mal sur téléphone. Je garde ce qui marche et je refais le reste.</p><span>Rénover mon site</span></a>
+      <a href="#contact" data-besoin="un outil sur mesure"><h3>Gagner du temps</h3><p>Une petite application, un espace avec comptes, une tâche répétitive qui se fait toute seule.</p><span>Créer mon outil</span></a>
     </div>
   </div>
+</section>
 
-  <section id="about">
-    <div class="section-inner">
-      <p class="section-label fade-in">À propos</p>
-      <h2 class="fade-in">Qui suis-je ?</h2>
-      <div class="divider fade-in"></div>
-      <div class="about-grid">
-        <div class="about-text fade-in">
-          <p>Développeur junior diplômé d'un titre professionnel Bac+3 en développement logiciel (RNCP niveau 6), je me spécialise dans la conception d'applications web modernes et performantes.</p>
-          <p>Curieux, rigoureux et orienté solutions, j'interviens également en tant que consultant informatique pour accompagner les professionnels et entreprises dans la réalisation de leurs projets numériques, de l'analyse des besoins jusqu'au déploiement final.</p>
-          <p>Basé en Haute-Savoie, je suis disponible pour des missions en présentiel ou à distance.</p>
-        </div>
-        <div class="about-meta fade-in">
-          <div class="meta-card"><div class="label">Formation</div><div class="value">Bac+3 — Développement Logiciel</div></div>
-          <div class="meta-card"><div class="label">Statut</div><div class="value">Développeur Junior & Consultant IT</div></div>
-          <div class="meta-card"><div class="label">Localisation</div><div class="value">Haute-Savoie, France</div></div>
-          <div class="meta-card"><div class="label">Disponibilité</div><div class="value" style="color:#4a9e4a;">Disponible pour missions</div></div>
-        </div>
-      </div>
+<section class="realisation" id="realisation">
+  <div class="film"><video id="film" src="images/livre.mp4" muted playsinline preload="metadata" width="1000" height="1000" aria-label="Un livre en 3D s'ouvre et ses pages défilent"></video></div>
+  <div class="large">
+    <div class="texte">
+      <h2>Un livre qui s'ouvre <em>tout seul</em></h2>
+      <p>Thierry Watelet, mon père, donne une conférence tirée de son livre « Au cœur de l'engagement », paru chez Dunod. Il fallait donner envie de la réserver.</p>
+      <p>J'ai modélisé le livre en 3D. Il arrive, s'ouvre, et ses pages défilent jusqu'au titre. Ensuite, un seul bouton : réserver la conférence.</p>
+      <p class="etat">Page terminée, bientôt en ligne.</p>
+      <button type="button" class="btn clair-sombre" id="revoir">Revoir l'animation</button>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="skills">
-    <div class="section-inner">
-      <p class="section-label fade-in">Compétences</p>
-      <h2 class="fade-in">Expertise technique</h2>
-      <div class="divider fade-in"></div>
-      <div class="skills-grid">
-        <div class="skill-card fade-in"><div class="skill-icon">🐍</div><h3>Python</h3><p>Développement back-end, scripts d'automatisation, traitement de données et logique applicative.</p></div>
-        <div class="skill-card fade-in"><div class="skill-icon">🌐</div><h3>Développement Web</h3><p>Conception d'interfaces et d'applications web modernes, du front-end au back-end.</p></div>
-        <div class="skill-card fade-in"><div class="skill-icon">🗄️</div><h3>Bases de données</h3><p>Modélisation, requêtage et gestion de bases de données relationnelles et NoSQL.</p></div>
-        <div class="skill-card fade-in"><div class="skill-icon">🔧</div><h3>Consultation IT</h3><p>Analyse des besoins, conseil technologique et accompagnement dans la transformation numérique.</p></div>
-        <div class="skill-card fade-in"><div class="skill-icon">🐙</div><h3>Git & Versioning</h3><p>Gestion de version, collaboration en équipe et bonnes pratiques DevOps.</p></div>
-        <div class="skill-card fade-in"><div class="skill-icon">⚡</div><h3>Résolution de problèmes</h3><p>Approche analytique et pragmatique pour identifier et résoudre efficacement les problèmes techniques.</p></div>
-      </div>
-      <div class="skills-progress fade-in">
-        <h3>Niveau de maîtrise</h3>
-        <div class="progress-item"><div class="progress-header"><span class="progress-name">Python</span><span class="progress-pct">75%</span></div><div class="progress-track"><div class="progress-fill" data-width="75"></div></div></div>
-        <div class="progress-item"><div class="progress-header"><span class="progress-name">HTML / CSS</span><span class="progress-pct">80%</span></div><div class="progress-track"><div class="progress-fill" data-width="80"></div></div></div>
-        <div class="progress-item"><div class="progress-header"><span class="progress-name">Git & GitHub</span><span class="progress-pct">70%</span></div><div class="progress-track"><div class="progress-fill" data-width="70"></div></div></div>
-        <div class="progress-item"><div class="progress-header"><span class="progress-name">Bases de données</span><span class="progress-pct">65%</span></div><div class="progress-track"><div class="progress-fill" data-width="65"></div></div></div>
-        <div class="progress-item"><div class="progress-header"><span class="progress-name">Consultation IT</span><span class="progress-pct">70%</span></div><div class="progress-track"><div class="progress-fill" data-width="70"></div></div></div>
-      </div>
+<section class="methode" id="methode">
+  <div class="large">
+    <h2>Vous racontez, je construis</h2>
+    <ol>
+      <li><h3>On en parle</h3><p>Avec vos mots. Pas besoin de vous y connaître.</p></li>
+      <li><h3>Vous voyez</h3><p>Une première version à ouvrir sur votre téléphone.</p></li>
+      <li><h3>On ajuste</h3><p>Vous dites ce qui plaît et ce qui ne va pas.</p></li>
+      <li><h3>C'est en ligne</h3><p>Seulement quand vous êtes d'accord.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="chiffres" aria-label="Mes engagements">
+  <div class="large">
+    <p><b>1</b>seul interlocuteur, du début à la fin</p>
+    <p><b>0</b>cookie sur ce site</p>
+    <p><b>100%</b>dessiné pour vous</p>
+  </div>
+</section>
+
+<section class="apropos" id="apropos">
+  <div class="large deux">
+    <div>
+      <h2>Guillaume Watelet</h2>
+      <p class="fort">Développeur full-stack junior en Haute-Savoie, formé à Holberton School à Thonon-les-Bains de 2024 à 2026.</p>
+      <p>Je me spécialise en cybersécurité. Pour vous, cela veut dire un site qui demande le moins de données possible et dont la protection est vérifiée avant la mise en ligne.</p>
+      <p>Mes projets d'école : <a href="https://github.com/Lagui117/holbertonschool-hbnb" target="_blank" rel="noopener">HBnB</a>, un site de location inspiré d'Airbnb réalisé en binôme, et <a href="https://github.com/Lagui117/holbertonschool-Cybersecurity" target="_blank" rel="noopener">Sentinel</a>, un programme qui surveille un serveur et répare certains problèmes tout seul.</p>
     </div>
-  </section>
-
-  <section id="projects">
-    <div class="section-inner">
-      <p class="section-label fade-in">Portfolio</p>
-      <h2 class="fade-in">Mes projets</h2>
-      <div class="divider fade-in"></div>
-      <div class="projects-grid">
-        <div class="project-card fade-in"><span class="project-badge">En cours</span><h3>Projet 1</h3><p>Description du projet à venir. Cette section sera mise à jour prochainement avec mes réalisations concrètes.</p><div class="project-soon">À venir</div></div>
-        <div class="project-card fade-in"><span class="project-badge">Bientôt</span><h3>Projet 2</h3><p>Description du projet à venir. Revenez bientôt pour découvrir mes dernières réalisations.</p><div class="project-soon">À venir</div></div>
-        <div class="project-card fade-in"><span class="project-badge">Bientôt</span><h3>Projet 3</h3><p>Description du projet à venir. De nouveaux projets seront ajoutés régulièrement.</p><div class="project-soon">À venir</div></div>
-      </div>
+    <div class="questions">
+      <h2>Vos questions</h2>
+      <details open><summary>Combien ça coûte ?</summary><p>Tout dépend de ce qu'il vous faut : une page simple et un site en 3D ne demandent pas le même travail. Décrivez-moi votre projet, je vous dirai ce qui est possible. Ce premier échange ne vous engage à rien.</p></details>
+      <details><summary>Je n'y connais rien, c'est grave ?</summary><p>Non. Vous connaissez votre activité, je m'occupe de la technique et je vous explique tout avec des mots simples.</p></details>
+      <details><summary>La 3D marchera sur téléphone ?</summary><p>Oui, cette page en est l'exemple. Si un appareil ne peut pas l'afficher, le visiteur voit une version sans 3D.</p></details>
+      <details><summary>J'habite loin, c'est possible ?</summary><p>Oui. Je me déplace près de chez moi et je travaille à distance partout ailleurs.</p></details>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="experience">
-    <div class="section-inner">
-      <p class="section-label fade-in">Parcours</p>
-      <h2 class="fade-in">Formation & expériences</h2>
-      <div class="divider fade-in"></div>
-      <div class="timeline">
-        <div class="timeline-item fade-in">
-          <div class="timeline-date">2023 — 2025</div>
-          <h3>Développeur Web & Logiciel</h3>
-          <div class="timeline-company">Holberton School — Thonon-les-Bains</div>
-          <p>Formation intensive Bac+3 en développement logiciel et web. Apprentissage des fondamentaux de l'informatique (algorithmique, systèmes, réseaux), développement de projets concrets en équipe et en solo, et acquisition d'une solide méthodologie de travail.</p>
-        </div>
-        <div class="timeline-item fade-in">
-          <div class="timeline-date">2025</div>
-          <h3>Consultant Informatique — Indépendant</h3>
-          <div class="timeline-company">Freelance / Missions ponctuelles</div>
-          <p>Accompagnement de clients dans leurs projets numériques : analyse des besoins, conseil sur les solutions techniques adaptées, développement d'applications sur mesure et support informatique.</p>
-        </div>
-      </div>
+<section class="contact" id="contact">
+  <div class="large">
+    <div class="demande">
+      <h2>Parlons du <em>vôtre</em></h2>
+      <p>Complétez, et votre e-mail s'écrit tout seul. Rien n'est envoyé sans vous.</p>
+      <form id="demande">
+        <div><label for="qui">Votre nom</label><input id="qui" type="text" maxlength="60" autocomplete="name"></div>
+        <div><label for="besoin">Je voudrais</label><select id="besoin">
+          <option>un site pour présenter mon activité</option><option>une page pour un événement, un livre ou un lancement</option><option>remettre mon site actuel à neuf</option><option>un outil sur mesure</option></select></div>
+        <div><label for="details">Quelques mots sur votre projet</label><textarea id="details" rows="3" maxlength="900" placeholder="Ce que vous voulez montrer, à qui, et pour quand"></textarea></div>
+        <div class="boutons"><button class="btn or" type="submit">Préparer mon e-mail</button><button class="btn clair-sombre" type="button" id="copier">Copier le message</button></div>
+        <p id="etat" role="status"></p>
+      </form>
+      <ul class="direct">
+        <li><a href="mailto:guillaumewatelet06@gmail.com">guillaumewatelet06@gmail.com</a></li>
+        <li><a href="tel:+33644799200">06 44 79 92 00</a></li>
+        <li><a href="https://www.linkedin.com/in/guillaume-watelet-5a89933b8/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/Lagui117" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
     </div>
-  </section>
-
-  <section id="contact">
-    <div class="section-inner">
-      <p class="section-label fade-in">Contact</p>
-      <h2 class="fade-in">Travaillons ensemble</h2>
-      <div class="divider fade-in" style="background:var(--gold-light)"></div>
-      <div class="contact-grid">
-        <div class="fade-in">
-          <p class="contact-intro">Vous avez un projet, une idée ou une question ? N'hésitez pas à me contacter — je réponds rapidement et suis toujours ouvert à de nouvelles collaborations.</p>
-          <div class="contact-links">
-            <a href="mailto:guillaumewatelet06@gmail.com" class="contact-link"><div class="link-icon">✉</div><div class="link-text"><span class="link-label">Email</span><span class="link-value">guillaumewatelet06@gmail.com</span></div></a>
-            <a href="tel:+33644799200" class="contact-link"><div class="link-icon">📞</div><div class="link-text"><span class="link-label">Téléphone</span><span class="link-value">06 44 79 92 00</span></div></a>
-            <a href="https://www.linkedin.com/in/guillaume-watelet-827505336/" target="_blank" class="contact-link"><div class="link-icon">in</div><div class="link-text"><span class="link-label">LinkedIn</span><span class="link-value">guillaume-watelet</span></div></a>
-            <a href="https://github.com/Lagui117" target="_blank" class="contact-link"><div class="link-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></div><div class="link-text"><span class="link-label">GitHub</span><span class="link-value">Lagui117</span></div></a>
-          </div>
-        </div>
-        <div class="contact-right fade-in">
-          <h3>Ouvert aux opportunités</h3>
-          <p>Que ce soit pour une mission de développement, un projet de conseil informatique, ou simplement pour échanger, je suis disponible et réactif.</p>
-          <p style="margin-top:1rem">Mission freelance, CDI, alternance ou collaboration ponctuelle — toutes les discussions sont les bienvenues.</p>
-          <div class="availability">Disponible actuellement</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>© 2025 Guillaume Watelet — Tous droits réservés</footer>
-
-  <a href="#home" class="back-to-top" id="backToTop">↑</a>
-
-  <script>
-    // Fade-in
-    const obs = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), {threshold:0.12});
-    document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
-
-    // Typing
-    const words = ['Développeur Junior','Consultant Informatique','Passionné de code','Disponible pour missions'];
-    let wi=0,ci=0,del=false;
-    const tel = document.getElementById('typing-text');
-    function type(){
-      const w=words[wi];
-      if(!del){ tel.textContent=w.slice(0,++ci); if(ci===w.length){del=true;setTimeout(type,1800);return;} }
-      else { tel.textContent=w.slice(0,--ci); if(ci===0){del=false;wi=(wi+1)%words.length;} }
-      setTimeout(type,del?50:80);
-    }
-    type();
-
-    // Counters
-    const cobs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if(!e.isIntersecting) return;
-        const el=e.target, target=+el.dataset.target, suf=el.dataset.suffix||'+';
-        let cur=0; const step=Math.ceil(target/40);
-        const t=setInterval(()=>{ cur=Math.min(cur+step,target); el.textContent=cur+suf; if(cur>=target)clearInterval(t); },40);
-        cobs.unobserve(el);
-      });
-    },{threshold:0.5});
-    document.querySelectorAll('.stat-number').forEach(c=>cobs.observe(c));
-
-    // Progress bars
-    const pobs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if(!e.isIntersecting) return;
-        e.target.querySelectorAll('.progress-fill').forEach(b=>{ b.style.width=b.dataset.width+'%'; });
-        pobs.unobserve(e.target);
-      });
-    },{threshold:0.3});
-    document.querySelectorAll('.skills-progress').forEach(el=>pobs.observe(el));
-
-    // Back to top
-    const btt=document.getElementById('backToTop');
-    window.addEventListener('scroll',()=>btt.classList.toggle('show',scrollY>400));
-
-    // CV button
-    document.getElementById('cv-btn').addEventListener('click',e=>{
-      e.preventDefault();
-      alert('CV disponible sur demande — contactez-moi par email ou LinkedIn !');
-    });
-  </script>
+  </div>
+</section>
+</main>
+<footer>© 2026 Guillaume Watelet <a href="mentions-legales.html">Mentions légales</a></footer>
+<script src="page.js"></script>
+<script type="module" src="scene.js"></script>
 </body>
 </html>
