@@ -8,7 +8,7 @@ Une page en 3D qui présente mes services de création de sites internet.
 
 - Monogramme « GW » en or et ordinateur en 3D, animés au défilement
 - Essai en direct : le visiteur écrit son nom et le voit sur un exemple de site
-- Offres, réalisation, méthode, questions et contact
+- Offres, méthode, questions et contact
 
 ## Stack
 

@@ -36,15 +36,6 @@
     c.addEventListener('click', () => { $('besoin').value = c.dataset.besoin; });
   }
 
-  // Le film du livre se joue une fois quand on arrive dessus
-  const film = $('film');
-  const jouer = () => { film.currentTime = 0; film.play().catch(() => { film.controls = true; }); };
-  $('revoir').addEventListener('click', jouer);
-  if (!calme) {
-    const vu = new IntersectionObserver(([e]) => { if (e.isIntersecting) { jouer(); vu.disconnect(); } }, { threshold: .45 });
-    vu.observe(film);
-  }
-
   // Le nom essayé dans la scène 3D est repris dans la demande
   let modifie = false;
   $('qui').addEventListener('input', () => { modifie = true; });
